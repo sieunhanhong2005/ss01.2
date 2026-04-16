@@ -1,0 +1,5 @@
+Cơ chế Singleton (Mặc định): Trong Spring IoC Container, nếu không khai báo gì thêm, mọi Bean đều mặc định có scope là Singleton. Điều này có nghĩa là Spring chỉ khởi tạo duy nhất một đối tượng (instance) của lớp PlaySession cho toàn bộ ứng dụng.
+
+Hiện tượng "Dùng chung": Khi Máy 01 và Máy 02 cùng yêu cầu (Inject) Bean PlaySession, Spring sẽ đưa cho cả hai máy cùng một tham chiếu đến duy nhất một đối tượng đã tạo.
+
+Hậu quả: Vì mọi máy trạm đều thao tác trên cùng một vùng nhớ playTime, dữ liệu của người chơi này sẽ đè lên người chơi khác, dẫn đến hiện tượng Máy 01 nạp tiền mà Máy 02 cũng bị biến động số dư.
